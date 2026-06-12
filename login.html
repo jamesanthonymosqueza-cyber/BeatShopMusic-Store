@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BeatShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-shell">
+        <div class="auth-panel">
+            <div class="auth-brand">
+                <h1>BeatShop</h1>
+                <p>Login to your music gear marketplace account.</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <label>
+                    Email
+                    <input type="email" id="loginEmail" name="email" autocomplete="username" autofocus required placeholder="you@example.com">
+                </label>
+                <label>
+                    Password
+                    <input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="••••••••">
+                </label>
+                <button class="btn btn-primary" type="submit">Login</button>
+                <a href="index.html" class="btn btn-secondary" style="text-align: center; display: block; margin-top: 0.5rem;">Back to Home</a>
+                <p class="auth-note">New to BeatShop? <a href="register.html">Create an account</a></p>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

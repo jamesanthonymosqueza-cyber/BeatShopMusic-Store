@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - BeatShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="history-page">
+    <div class="site-shell">
+        <header class="main-header">
+            <div class="brand-row">
+                <a href="index.html" class="brand-logo">
+                    <span>Beat</span><strong>Shop</strong>
+                </a>
+                <div class="search-input">
+                    <input id="searchInput" type="search" placeholder="Search music gear, brands, amps...">
+                    <button id="searchButton">Search</button>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <div class="dropdown">
+                    <button class="dropdown-toggle" id="categoryToggle">Categories</button>
+                    <div class="dropdown-menu" id="categoryMenu">
+                        <button class="filter-category" data-category="All">All Gear</button>
+                        <button class="filter-category" data-category="Guitars">Guitars</button>
+                        <button class="filter-category" data-category="Keyboards">Keyboards</button>
+                        <button class="filter-category" data-category="Drums">Drums</button>
+                        <button class="filter-category" data-category="DJ Equipment">DJ Equipment</button>
+                        <button class="filter-category" data-category="Studio Gear">Studio Gear</button>
+                        <button class="filter-category" data-category="Audio Equipment">Audio Equipment</button>
+                        <button class="filter-category" data-category="Microphones">Microphones</button>
+                        <button class="filter-category" data-category="Accessories">Accessories</button>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="icon-button" id="cartToggle" aria-label="Open cart">
+                        <span class="icon">🛒</span>
+                        <span class="count" id="cartCount">0</span>
+                    </button>
+                    <button class="icon-button" id="profileToggle" aria-label="User profile">
+                        <span class="icon">👤</span>
+                    </button>
+                    <div class="user-actions" id="authActions">
+                        <a href="login.html" class="auth-btn">Login</a>
+                        <a href="register.html" class="auth-btn auth-alt">Register</a>
+                    </div>
+                    <div class="profile-menu" id="profileMenu" aria-hidden="true"></div>
+                    <button class="toggle-theme" id="themeSwitch">Dark</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="order-history-shell">
+            <section class="history-header">
+                <div>
+                    <span class="eyebrow">Order History</span>
+                    <h1>Your past orders</h1>
+                    <p>Review completed purchases, payment methods, and order details in one place.</p>
+                    <p id="historyStatus" class="history-status"></p>
+                </div>
+                <button class="btn btn-secondary" id="historyBackToShop" type="button">Back to Shop</button>
+            </section>
+
+            <section class="history-list" id="orderHistoryList"></section>
+        </main>
+    </div>
+
+    <div class="cart-panel" id="cartPanel" aria-label="Shopping cart sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-panel" id="closeCart">×</button>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+        <div class="cart-summary">
+            <div>
+                <span>Subtotal</span>
+                <strong>₱<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn btn-primary" id="checkoutButton">Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

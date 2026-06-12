@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - BeatShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+    <div class="checkout-shell">
+        <header class="checkout-header">
+            <a href="index.html" class="brand-logo"><span>Beat</span><strong>Shop</strong></a>
+            <button class="btn btn-secondary" id="backToShop" type="button">Back to Shop</button>
+            <div class="checkout-status" id="checkoutStatus">Review your order</div>
+        </header>
+        <section class="checkout-content">
+            <div class="checkout-form-card">
+                <h2>Shipping & Payment</h2>
+                <form id="orderForm" class="checkout-form">
+                    <div class="form-row">
+                        <label>Full Name<input type="text" id="customerName" placeholder="Your full name" required></label>
+                        <label>Email<input type="email" id="customerEmail" placeholder="you@example.com" required></label>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone<input type="tel" id="customerPhone" placeholder="0917 555 1212" required></label>
+                        <label>Address<input type="text" id="customerAddress" placeholder="Shipping address" required></label>
+                    </div>
+                    <div class="form-row single">
+                        <label>Mode of Payment</label>
+                        <div class="payment-options">
+                            <label><input type="radio" name="payment" value="GCash" checked> GCash</label>
+                            <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+                            <label><input type="radio" name="payment" value="Card"> Credit / Debit Card</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Place Order</button>
+                </form>
+            </div>
+            <aside class="order-summary-card">
+                <h2>Order Summary</h2>
+                <div class="order-items" id="orderItems"></div>
+                <div class="order-total">
+                    <span>Total</span>
+                    <strong>₱<span id="orderTotal">0.00</span></strong>
+                </div>
+                <div class="order-payment-method">
+                    <span>Payment</span>
+                    <strong id="orderPaymentMethod">GCash</strong>
+                </div>
+            </aside>
+        </section>
+    </div>
+
+    <div class="receipt-popup" id="receiptPopup" aria-hidden="true" style="display: none;">
+        <div class="receipt-card">
+            <h2>Order Confirmed!</h2>
+            <p>Your music gear is on the way. Check your email for receipt and shipping details.</p>
+            <p id="receiptDetails"></p>
+            <button class="btn btn-primary" id="receiptClose">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

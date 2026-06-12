@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatShop Music Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-ring"></div>
+        <p>Loading BeatShop...</p>
+    </div>
+
+    <div class="site-shell">
+        <header class="main-header">
+            <div class="brand-row">
+                <a href="index.html" class="brand-logo">
+                    <span>Beat</span><strong>Shop</strong>
+                </a>
+                <div class="search-input">
+                    <input id="searchInput" type="search" placeholder="Search music gear, brands, amps...">
+                    <button id="searchButton">Search</button>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <div class="dropdown">
+                    <button class="dropdown-toggle" id="categoryToggle">Categories</button>
+                    <div class="dropdown-menu" id="categoryMenu">
+                        <button class="filter-category" data-category="All">All Gear</button>
+                        <button class="filter-category" data-category="Guitars">Guitars</button>
+                        <button class="filter-category" data-category="Keyboards">Keyboards</button>
+                        <button class="filter-category" data-category="Drums">Drums</button>
+                        <button class="filter-category" data-category="DJ Equipment">DJ Equipment</button>
+                        <button class="filter-category" data-category="Studio Gear">Studio Gear</button>
+                        <button class="filter-category" data-category="Audio Equipment">Audio Equipment</button>
+                        <button class="filter-category" data-category="Microphones">Microphones</button>
+                        <button class="filter-category" data-category="Accessories">Accessories</button>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="icon-button" id="cartToggle" aria-label="Open cart">
+                        <span class="icon">🛒</span>
+                        <span class="count" id="cartCount">0</span>
+                    </button>
+                    <button class="icon-button" id="profileToggle" aria-label="User profile">
+                        <span class="icon">👤</span>
+                    </button>
+                    <div class="user-actions" id="authActions">
+                        <a href="login.html" class="auth-btn">Login</a>
+                        <a href="register.html" class="auth-btn auth-alt">Register</a>
+                    </div>
+                    <div class="profile-menu" id="profileMenu" aria-hidden="true"></div>
+                    <button class="toggle-theme" id="themeSwitch">Dark</button>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart sidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-panel" id="closeCart">×</button>
+            </div>
+            <div class="cart-list" id="cartList"></div>
+            <div class="cart-summary">
+                <div>
+                    <span>Subtotal</span>
+                    <strong><span id="cartTotal">0.00</span></strong>
+                </div>
+                <button class="btn btn-primary" id="checkoutButton">Checkout</button>
+            </div>
+        </aside>
+
+        <div class="hero-section">
+            <div class="hero-text">
+                <span class="eyebrow">Music Studio Essentials</span>
+                <h1>Gear up with premium music equipment for your next hit.</h1>
+                <p>Explore guitars, DJ controllers, studio microphones, drum kits, and audio devices in one modern marketplace.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">Shop Best Sellers</a>
+                    <a href="#collections" class="btn btn-outline">Browse Categories</a>
+                </div>
+            </div>
+            <div class="hero-carousel" id="heroCarousel">
+                <div class="slide active" data-title="Electric Guitars" data-sub="Amp up your sound with neon pickups.">
+                    <img src="images/OIP.webp" alt="Electric Guitar">
+                </div>
+                <div class="slide" data-title="DJ Controllers" data-sub="Mix smoothly with pro-grade decks.">
+                    <img src="images/DJ.jpg" alt="DJ Controller">
+                </div>
+                <div class="slide" data-title="Studio Microphones" data-sub="Capture vocals with crisp clarity.">
+                    <img src="images/Studio.jpg" alt="Studio Microphone">
+                </div>
+            </div>
+        </div>
+
+        <section class="collections" id="collections">
+            <div class="section-head">
+                <span>Shop by category</span>
+                <h2>Music equipment categories for every setup</h2>
+            </div>
+            <div class="collection-grid">
+                <article class="collection-card">
+                    <img src="images/Guitars.webp" alt="Guitars">
+                    <h3>Guitars</h3>
+                    <p>Electric, acoustic, bass, and amplifiers.</p>
+                </article>
+                <article class="collection-card">
+                    <img src="images/keyboards.webp" alt="Keyboards">
+                    <h3>Keyboards</h3>
+                    <p>MIDI controllers and synth keyboards.</p>
+                </article>
+                <article class="collection-card">
+                    <img src="images/drums.jpg" alt="Drums">
+                    <h3>Drums</h3>
+                    <p>Acoustic kits, electronic pads, and percussion.</p>
+                </article>
+                <article class="collection-card">
+                    <img src="images/studio.webp" alt="Studio Gear">
+                    <h3>Studio Gear</h3>
+                    <p>Mixers, interfaces, headphones, and monitors.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="product-section" id="products">
+            <div class="section-head">
+                <span>Top Picks</span>
+                <h2>Browse our music equipment collection</h2>
+            </div>
+            <div class="product-toolbar">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="All">All</option>
+                        <option value="Guitars">Guitars</option>
+                        <option value="Keyboards">Keyboards</option>
+                        <option value="Drums">Drums</option>
+                        <option value="DJ Equipment">DJ Equipment</option>
+                        <option value="Studio Gear">Studio Gear</option>
+                        <option value="Audio Equipment">Audio Equipment</option>
+                        <option value="Microphones">Microphones</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Price</label>
+                    <select id="priceFilter">
+                        <option value="all">All</option>
+                        <option value="0-1000">Under ₱1000</option>
+                        <option value="1000-5000">₱1000 - ₱5000</option>
+                        <option value="5000-15000">₱5000 - ₱15000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortFilter">Sort</label>
+                    <select id="sortFilter">
+                        <option value="featured">Featured</option>
+                        <option value="priceLow">Price low to high</option>
+                        <option value="priceHigh">Price high to low</option>
+                        <option value="rating">Top rated</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="reviews-section" id="reviews">
+            <div class="section-head">
+                <span>Customer love</span>
+                <h2>What musicians say about BeatShop</h2>
+            </div>
+            <div class="reviews-slider" id="reviewsSlider">
+                <article class="review-card">
+                    <div class="review-avatar">A</div>
+                    <div>
+                        <h4>Ada M.</h4>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                    <p>The DJ controller arrived quickly and sounds amazing. The checkout process felt like a premium shopping experience.</p>
+                </article>
+                <article class="review-card">
+                    <div class="review-avatar">K</div>
+                    <div>
+                        <h4>Kyle J.</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                    <p>Great selection of studio microphones and audio interfaces. I love the dark mode theme and easy filters.</p>
+                </article>
+                <article class="review-card">
+                    <div class="review-avatar">S</div>
+                    <div>
+                        <h4>Sara D.</h4>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                    <p>Perfect store for my home setup. The cart preview and product modal made buying gear simple and fun.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="newsletter-section">
+            <div class="newsletter-card">
+                <div>
+                    <span>Stay tuned</span>
+                    <h2>Join the BeatShop mailing list for exclusive drops and deals.</h2>
+                </div>
+                <form id="newsletterForm">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div>
+                    <h3>BeatShop</h3>
+                    <p>Modern music equipment marketplace for artists, producers, and DJs.</p>
+                </div>
+                <div>
+                    <h4>Customer Service</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p>support@beatshop.com</p>
+                    <p>+1 800 123 4567</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="">Instagram</a>
+                        <a href="">Facebook</a>
+                        <a href="">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BeatShop. Premium music equipment e-commerce experience.</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="product-modal" id="productModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalClose"></div>
+        <div class="modal-card">
+            <button class="modal-close" id="closeModal">×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="profile-modal" id="profileModal" aria-hidden="true">
+        <div class="modal-backdrop" id="profileModalClose"></div>
+        <div class="modal-card profile-card">
+            <button class="modal-close" id="closeProfileModal">×</button>
+            <div class="modal-body">
+                <div class="profile-header">
+                    <div>
+                        <span class="eyebrow">Account Settings</span>
+                        <h3>Profile Overview</h3>
+                        <p>View your current account details and open the profile editor when you want to make changes.</p>
+                    </div>
+                    <div id="profileMeta" class="profile-meta"></div>
+                </div>
+                <div id="profileSummary" class="profile-summary">
+                    <div id="profileSummaryContent" class="profile-summary-content"></div>
+                    <div class="form-actions profile-summary-actions">
+                        <button class="btn btn-primary" type="button" id="showEditProfileBtn">Edit Profile</button>
+                        <button class="btn btn-secondary" type="button" id="summaryViewWishlistBtn">My Wishlist</button>
+                        <button class="btn btn-secondary" type="button" id="summaryLogoutBtn">Logout</button>
+                    </div>
+                </div>
+                <form id="profileForm" class="profile-form" style="display:none;">
+                    <section class="profile-section">
+                        <div class="section-header">Personal Information</div>
+                        <div class="form-grid">
+                            <label>Username<input type="text" id="profileUsername" required></label>
+                            <label>Email<input type="email" id="profileEmail" required></label>
+                            <label>Phone<input type="tel" id="profilePhone" placeholder="Optional phone number"></label>
+                        </div>
+                    </section>
+                    <section class="profile-section">
+                        <div class="section-header">Shipping Address</div>
+                        <div class="form-grid">
+                            <label>Address<textarea id="profileAddress" rows="2" placeholder="Optional shipping address"></textarea></label>
+                        </div>
+                    </section>
+                    <section class="profile-section">
+                        <div class="section-header">Security</div>
+                        <div class="form-grid">
+                            <label>New Password<input type="password" id="profilePassword" placeholder="Leave blank to keep current"></label>
+                        </div>
+                    </section>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Save Changes</button>
+                        <button class="btn btn-secondary" type="button" id="viewWishlistBtn">My Wishlist</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="wishlist-modal" id="wishlistModal" aria-hidden="true">
+        <div class="modal-backdrop" id="wishlistModalClose"></div>
+        <div class="modal-card">
+            <button class="modal-close" id="closeWishlistModal">×</button>
+            <div class="modal-body">
+                <h3>My Wishlist</h3>
+                <div id="wishlistItems" class="wishlist-items"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
